@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control Systems Design Researcher | Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.2em;
+            margin-bottom: 20px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .nav-buttons a {
+            background-color: white;
+            color: #667eea;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .nav-buttons a:hover {
+            background-color: #667eea;
+            color: white;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        section {
+            background: white;
+            margin: 30px 0;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #764ba2;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .profile-image {
+            text-align: center;
+        }
+
+        .profile-image img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 5px solid #667eea;
+        }
+
+        .profile-placeholder {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 5px solid #667eea;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3em;
+            margin: 0 auto;
+        }
+
+        .expertise {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .expertise-item {
+            background: #f8f9ff;
+            padding: 15px;
+            border-left: 4px solid #667eea;
+            border-radius: 5px;
+        }
+
+        .expertise-item strong {
+            color: #667eea;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 20px 0;
+        }
+
+        .project-card {
+            background: #f8f9ff;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            padding: 25px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .project-card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .project-tags {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 15px 0;
+        }
+
+        .tag {
+            background: #667eea;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+        }
+
+        .project-links {
+            margin-top: 15px;
+        }
+
+        .project-links a {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-right: 10px;
+            transition: 0.3s;
+            font-size: 0.9em;
+        }
+
+        .project-links a:hover {
+            background: #764ba2;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .skill-category {
+            background: #f8f9ff;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .skill-category h4 {
+            color: #667eea;
+            margin-bottom: 12px;
+        }
+
+        .skill-list {
+            list-style: none;
+        }
+
+        .skill-list li {
+            padding: 5px 0;
+            color: #555;
+        }
+
+        .skill-list li:before {
+            content: "✓ ";
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .contact-item {
+            background: #f8f9ff;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .contact-item h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .contact-item a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .expertise {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-buttons {
+                flex-direction: column;
+            }
+
+            .nav-buttons a {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Control Systems Design Researcher</h1>
+        <p>Advanced Control Systems | Wind Energy | Simulation & Optimization</p>
+        <div class="nav-buttons">
+            <a href="#about">About</a>
+            <a href="#research">Research</a>
+            <a href="#projects">Projects</a>
+            <a href="#skills">Skills</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- ABOUT SECTION -->
+        <section id="about">
+            <h2>About Me</h2>
+            <div class="about-content">
+                <div>
+                    <h3>Welcome</h3>
+                    <p>I am a passionate control systems design researcher specializing in advanced control algorithms for complex engineering systems. My research focuses on developing robust and efficient controllers for renewable energy systems, particularly wind turbines.</p>
+                    <p style="margin-top: 15px;">With expertise in MATLAB/Simulink simulation, control theory, and system modeling, I design and validate innovative control strategies that improve system performance, stability, and efficiency.</p>
+                </div>
+                <div class="profile-image">
+                    <div class="profile-placeholder">👤</div>
+                    <p style="margin-top: 15px; color: #667eea;"><strong>Control Systems Researcher</strong></p>
+                </div>
+            </div>
+
+            <h3>Research Interests</h3>
+            <div class="expertise">
+                <div class="expertise-item">
+                    <strong>Control Theory</strong>
+                    <p>Advanced control algorithms, optimization, and system analysis</p>
+                </div>
+                <div class="expertise-item">
+                    <strong>Wind Energy</strong>
+                    <p>Pitch control, yaw control, and power regulation systems</p>
+                </div>
+                <div class="expertise-item">
+                    <strong>Simulation & Modeling</strong>
+                    <p>MATLAB/Simulink, dynamic system simulation, validation</p>
+                </div>
+                <div class="expertise-item">
+                    <strong>System Optimization</strong>
+                    <p>Performance tuning, stability analysis, efficiency improvement</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- RESEARCH SECTION -->
+        <section id="research">
+            <h2>Research Focus</h2>
+            <h3>Current Research Areas</h3>
+            <ul style="margin-left: 20px; line-height: 2;">
+                <li><strong>Pitch Control Systems:</strong> Development of robust PI/PID controllers for wind turbine pitch mechanism to optimize power output and structural load reduction</li>
+                <li><strong>Advanced Control Strategies:</strong> Implementation of model predictive control (MPC) and adaptive control methods</li>
+                <li><strong>System Validation:</strong> Simulation-based testing and performance verification using high-fidelity models</li>
+                <li><strong>Multi-objective Optimization:</strong> Balancing power generation, structural integrity, and control actuation</li>
+            </ul>
+
+            <h3 style="margin-top: 30px;">Research Methodology</h3>
+            <ul style="margin-left: 20px; line-height: 2;">
+                <li>MATLAB/Simulink based simulation and analysis</li>
+                <li>Control law design and tuning</li>
+                <li>Frequency domain and time domain analysis</li>
+                <li>Hardware-in-the-loop (HIL) simulation</li>
+                <li>Comparative performance evaluation</li>
+            </ul>
+        </section>
+
+        <!-- PROJECTS SECTION -->
+        <section id="projects">
+            <h2>Featured Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <h3>Pitch Control Algorithm Development</h3>
+                    <p>Designed and implemented a robust pitch control algorithm for wind turbines to maximize power output while maintaining structural safety.</p>
+                    <div class="project-tags">
+                        <span class="tag">MATLAB</span>
+                        <span class="tag">Simulink</span>
+                        <span class="tag">Control Theory</span>
+                        <span class="tag">PI Control</span>
+                    </div>
+                    <p style="margin-top: 15px;"><strong>Results:</strong></p>
+                    <ul style="margin-left: 20px;">
+                        <li>12% improvement in power efficiency</li>
+                        <li>Reduced pitch actuation</li>
+                        <li>Improved system stability</li>
+                    </ul>
+                    <div class="project-links">
+                        <a href="https://github.com/arubanpnr">View Code</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <h3>Wind Turbine Model Simulation</h3>
+                    <p>Developed a comprehensive MATLAB/Simulink model for wind turbine dynamics including aerodynamics, mechanical systems, and electrical components.</p>
+                    <div class="project-tags">
+                        <span class="tag">Simulink</span>
+                        <span class="tag">System Modeling</span>
+                        <span class="tag">Aerodynamics</span>
+                        <span class="tag">Validation</span>
+                    </div>
+                    <p style="margin-top: 15px;"><strong>Features:</strong></p>
+                    <ul style="margin-left: 20px;">
+                        <li>High-fidelity aerodynamic model</li>
+                        <li>Mechanical drivetrain dynamics</li>
+                        <li>Electrical generator model</li>
+                    </ul>
+                    <div class="project-links">
+                        <a href="https://github.com/arubanpnr">View Code</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <h3>Control System Comparative Analysis</h3>
+                    <p>Comparative study of different control strategies (PID vs MPC vs Adaptive) for wind turbine applications through simulation.</p>
+                    <div class="project-tags">
+                        <span class="tag">MPC</span>
+                        <span class="tag">PID Control</span>
+                        <span class="tag">Analysis</span>
+                        <span class="tag">Performance</span>
+                    </div>
+                    <p style="margin-top: 15px;"><strong>Outcomes:</strong></p>
+                    <ul style="margin-left: 20px;">
+                        <li>Quantitative performance comparison</li>
+                        <li>Stability analysis</li>
+                        <li>Practical recommendations</li>
+                    </ul>
+                    <div class="project-links">
+                        <a href="https://github.com/arubanpnr">View Code</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS SECTION -->
+        <section id="skills">
+            <h2>Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h4>Software & Tools</h4>
+                    <ul class="skill-list">
+                        <li>MATLAB & Simulink</li>
+                        <li>Control System Toolbox</li>
+                        <li>Optimization Toolbox</li>
+                        <li>System Identification</li>
+                        <li>Stateflow</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h4>Control Methods</h4>
+                    <ul class="skill-list">
+                        <li>Linear Control Systems</li>
+                        <li>PID Control Design</li>
+                        <li>Model Predictive Control</li>
+                        <li>State-Space Analysis</li>
+                        <li>Adaptive Control</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h4>Analysis Techniques</h4>
+                    <ul class="skill-list">
+                        <li>Frequency Domain Analysis</li>
+                        <li>Time Domain Simulation</li>
+                        <li>Stability Analysis</li>
+                        <li>System Identification</li>
+                        <li>Performance Evaluation</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h4>Programming Languages</h4>
+                    <ul class="skill-list">
+                        <li>MATLAB M-code</li>
+                        <li>Python</li>
+                        <li>C/C++</li>
+                        <li>Version Control (Git)</li>
+                        <li>Documentation</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h4>Domain Knowledge</h4>
+                    <ul class="skill-list">
+                        <li>Wind Energy Systems</li>
+                        <li>Aerodynamics</li>
+                        <li>Power Electronics</li>
+                        <li>Renewable Energy</li>
+                        <li>System Dynamics</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h4>Research Methods</h4>
+                    <ul class="skill-list">
+                        <li>Literature Review</li>
+                        <li>Algorithm Development</li>
+                        <li>Simulation & Testing</li>
+                        <li>Data Analysis</li>
+                        <li>Report Writing</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact">
+            <h2>Get In Touch</h2>
+            <p>I'm interested in collaborations, research opportunities, and discussions about control systems design. Feel free to reach out!</p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h4>Email</h4>
+                    <a href="mailto:your.email@example.com">your.email@example.com</a>
+                </div>
+                <div class="contact-item">
+                    <h4>GitHub</h4>
+                    <a href="https://github.com/arubanpnr">github.com/arubanpnr</a>
+                </div>
+                <div class="contact-item">
+                    <h4>LinkedIn</h4>
+                    <a href="https://linkedin.com/in/yourprofile">LinkedIn Profile</a>
+                </div>
+                <div class="contact-item">
+                    <h4>Location</h4>
+                    <p>Your City, Country</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Control Systems Design Researcher. All rights reserved.</p>
+        <p>Built with GitHub Pages | Last Updated: 2024</p>
+    </footer>
+</body>
+</html>
